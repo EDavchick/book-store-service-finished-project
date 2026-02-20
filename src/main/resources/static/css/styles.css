@@ -1,0 +1,38 @@
+body {
+padding: 20px;
+}
+
+header {
+
+}
+
+section, footer {
+    padding-top: 50px;
+    padding-bottom: 30px;
+    padding-left: 30px;
+}
+
+h3 {
+    color: #495057;
+}
+
+h1 {
+    color: #8b0b6b;
+    border-bottom: 5px solid darkseagreen;
+}
+
+p {
+    color: #495057;
+    border-top: 3px solid #664d03;
+}
+
+.alert {
+    margin-top: 30px;
+    margin-left: 100px;
+    margin-right: 100px;
+    padding: 30px;
+    weight: 70%;
+    color: red;
+    border: 3px solid red;
+    margin-bottom: 10px;
+}

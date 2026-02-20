@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+    <title>Update Book Form</title>
+</head>
+<body>
+<div align="center">
+    <h3>Update Book Form</h3>
+    <form th:action="@{/books/update/{name} (name=*{name})}"
+          th:object="${updateBook}" method="post">
+        <table>
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="name" th:field="*{name}"></td>
+            </tr>
+            <tr>
+                <td>Genre</td>
+                <td><input type="text" name="genre" th:field="*{genre}"></td>
+            </tr>
+            <tr>
+                <td>Age Group</td>
+                <td><input type="text" name="ageGroup" th:field="*{ageGroup}"></td>
+            </tr>
+            <tr>
+                <td>Price</td>
+                <td><input type="text" name="price" th:field="*{price}"></td>
+            </tr>
+            <tr>
+                <td>Publication Date</td>
+                <td><input type="text" name="publicationDate" th:field="*{publicationDate}"></td>
+            </tr>
+            <tr>
+                <td>Author</td>
+                <td><input type="text" name="author" th:field="*{author}"></td>
+            </tr>
+            <tr>
+                <td>Pages</td>
+                <td><input type="text" name="pages" th:field="*{pages}"></td>
+            </tr>
+            <tr>
+                <td>Characteristics</td>
+                <td><input type="text" name="characteristics" th:field="*{characteristics}"></td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td><input type="text" name="description" th:field="*{description}"></td>
+            </tr>
+            <tr>
+                <td>Language</td>
+                <td><input type="text" name="language" th:field="*{language}"></td>
+            </tr>
+        </table>
+        <br>
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+<div th:if="${errorMessage}" class="alert alert-danger" role="alert">
+    <p th:text="${errorMessage}"></p>
+</div>
+
+<br>
+
+<div align="center">
+    <a th:href="@{/}" type="button" class="btn btn-success btn-lg">Home page</a>
+</div>
+
+</body>
+</html>

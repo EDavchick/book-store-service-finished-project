@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+  <title>Find Book By Email Name</title>
+</head>
+<body>
+<div align="center">
+  <h3>Write book name you need to find</h3>
+  <form th:action="@{/books/find}" method="get">
+    <table>
+      <label for="name"></label>
+      <input type="text" id="name" name="name" placeholder="Enter book name">
+    </table>
+    <br>
+    <input type="submit" value="SEARCH">
+  </form>
+
+  <div align="center" class="response" th:if="${book != null}" >
+    <h3>Here is your book</h3>
+    <table style="width:80%" border="2" class="table table-bordered border-primary">
+      <thead>
+      <tr>
+        <th>Name</th>
+        <th>Genre</th>
+        <th>Age Group</th>
+        <th>Price</th>
+        <th>Publication Date</th>
+        <th>Author</th>
+        <th>Pages</th>
+        <th>Characteristics</th>
+        <th>Description</th>
+        <th>Language</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td th:text="${book.name}"></td>
+        <td th:text="${book.genre}"></td>
+        <td th:text="${book.ageGroup}"></td>
+        <td th:text="${book.price}"></td>
+        <td th:text="${book.publicationDate}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.pages}"></td>
+        <td th:text="${book.characteristics}"></td>
+        <td th:text="${book.description}"></td>
+        <td th:text="${book.language}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div th:if="${errorMessage}" class="alert alert-danger" role="alert">
+    <p th:text="${errorMessage}"></p>
+  </div>
+
+  <br>
+
+  <div align="center">
+    <a th:href="@{/}" type="button" class="btn btn-success btn-lg">Home page</a>
+  </div>
+</div>
+</body>
+</html>

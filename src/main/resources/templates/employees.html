@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+    <title>Employees</title>
+</head>
+<body>
+<div>
+    <header>
+        <h1>Employee list</h1>
+    </header>
+
+    <section>
+        <div>
+            <table style="width:80%" border="2" class="table table-bordered border-primary">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Birth Date</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="employee:${allemployees}">
+                    <td th:text="${employee.name}"></td>
+                    <td th:text="${employee.birthDate}"></td>
+                    <td th:text="${employee.phone}"></td>
+                    <td th:text="${employee.email}"></td>
+                    <td th:text="${employee.password}"></td>
+
+                    <td>
+                        <a th:href="@{/employees/update/{email} (email=${employee.email})}"
+                            class="btn btn-primary">Update</a>
+                        <a th:href="@{/employees/delete/{email} (email=${employee.email})}"
+                           class="btn btn-danger">Delete</a>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="d-grid gap-2 col-6 mx-auto">
+                <a th:href="@{/employees/add}" type="button" class="btn btn-primary btn-lg">Add employee</a>
+                <a th:href="@{/employees/find}" type="button" class="btn btn-info btn-lg">Find employee by email</a>
+                <a th:href="@{/}" type="button" class="btn btn-success btn-lg">Go to home page</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>@Elena Davydova</p>
+    </footer>
+</div>
+</body>
+</html>
