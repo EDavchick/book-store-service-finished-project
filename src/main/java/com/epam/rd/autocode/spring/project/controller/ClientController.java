@@ -71,9 +71,11 @@ public class ClientController {
                                     Model model) {
         if (email != null && !email.isEmpty()) {
             try {
-                model.addAttribute("client", service.getClientByEmail(email));
+                model.addAttribute("client",
+                        service.getClientByEmail(email));
             } catch (NotFoundException e) {
-                model.addAttribute("errorMessage", "Client with email " + email + " not found");
+                model.addAttribute("errorMessage",
+                        "Client with email " + email + " not found");
             }
         }
         return "find-client-form";

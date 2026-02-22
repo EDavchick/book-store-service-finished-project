@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+    <title>Orders</title>
+</head>
+<body>
+
+<div align="center" class="response">
+    <header>
+        <h1>Orders</h1>
+    </header>
+
+    <section>
+        <div>
+        <table style="width:80%" border="2" class="table table-bordered border-primary">
+            <thead>
+            <tr>
+                <th>Client Email</th>
+                <th>Employee Email</th>
+                <th>Order Date</th>
+                <th>Price</th>
+                <th>Book Items</th>
+<!--                <th>Action</th>-->
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order:${allOrders}">
+                <td th:text="${order.clientEmail}"></td>
+                <td th:text="${order.employeeEmail}"></td>
+                <td th:text="${order.orderDate}"></td>
+                <td th:text="${order.price}"></td>
+
+                <td>
+                    <div class="list-group">
+                        <div th:each="bookItem:${order.bookItems}" class="list-group-item d-flex justify-content-between">
+                            <span th:text="${bookItem.bookName}"></span>
+                            <span class="badge bg-secondary" th:text="${bookItem.quantity}"></span>
+                        </div>
+                    </div>
+                </td>
+
+<!--                <td>-->
+<!--                    <a href="#" th:href="@{/orders/update" class="btn btn-primary">Update</a>-->
+<!--                    <a href="#"  th:href="@{/orders/delete" class="btn btn-danger">Delete</a>-->
+<!--                </td>-->
+            </tr>
+            </tbody>
+        </table>
+</div>
+
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <a th:href="@{/orders/add}" type="button" class="btn btn-primary btn-lg">Create Order</a>
+            <a th:href="@{/orders/findByClient}" type="button" class="btn btn-info btn-lg">Find order by client email</a>
+            <a th:href="@{/orders/findByEmployee}" type="button" class="btn btn-info btn-lg">Find order by employee email</a>
+            <a th:href="@{/}" type="button" class="btn btn-success btn-lg">Go to home page</a>
+        </div>
+
+<div class="alert alert-primary" role="alert" th:if="${message != null}">
+    <h3 th:text="${message}"></h3>
+</div>
+
+<!--<div align="center">-->
+<!--    <h3>Click to create an order</h3>-->
+<!--    <a th:href="@{/orders/add}"-->
+<!--       class="btn btn-primary">Create orders</a>-->
+<!--</div>-->
+    </section>
+
+</div>
+</body>
+</html>

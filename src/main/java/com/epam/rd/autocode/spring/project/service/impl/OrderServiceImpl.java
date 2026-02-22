@@ -7,23 +7,35 @@ import com.epam.rd.autocode.spring.project.model.BookItem;
 import com.epam.rd.autocode.spring.project.model.Client;
 import com.epam.rd.autocode.spring.project.model.Employee;
 import com.epam.rd.autocode.spring.project.model.Order;
+import com.epam.rd.autocode.spring.project.repo.ClientRepository;
+import com.epam.rd.autocode.spring.project.repo.EmployeeRepository;
 import com.epam.rd.autocode.spring.project.repo.OrderRepository;
 import com.epam.rd.autocode.spring.project.service.OrderService;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Slf4j
 public class OrderServiceImpl implements OrderService {
     @Autowired
     private final OrderRepository orderRepository;
-
+    @Autowired
+    private final ClientRepository clientRepository;
+    @Autowired
+    private final EmployeeRepository employeeRepository;
     @Autowired
     private final ModelMapper modelMapper;
-    public OrderServiceImpl(OrderRepository orderRepository, ModelMapper modelMapper) {
+
+    public OrderServiceImpl(OrderRepository orderRepository, ClientRepository clientRepository,
+                            EmployeeRepository employeeRepository, ModelMapper modelMapper) {
         this.orderRepository = orderRepository;
+        this.clientRepository = clientRepository;
+        this.employeeRepository = employeeRepository;
         this.modelMapper = modelMapper;
     }
 
@@ -42,6 +54,11 @@ public class OrderServiceImpl implements OrderService {
                 modelMapper.map(bookItem, BookItemDTO.class)).toList();
     }
 
+    private List<BookItem> convertListOfBookItemsDtoToListItems(List<BookItemDTO> bookItemDTOS) {
+        return bookItemDTOS.stream().map(bookItemDTO ->
+                modelMapper.map(bookItemDTO, BookItem.class)).toList();
+    }
+
     @Override
     public List<OrderDTO> getOrdersByClient(String clientEmail) {
         List<Order> orders = orderRepository.findByClientEmail(clientEmail);
@@ -57,14 +74,28 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional
     public OrderDTO addOrder(OrderDTO order) {
+        log.info("Attempting to add order with list of books: {}", order.getBookItems());
         Order newOrder = modelMapper.map(order, Order.class);
-        newOrder.getClient().setEmail(order.getClientEmail());
-        newOrder.getEmployee().setEmail(order.getEmployeeEmail());
+
+        Client client = clientRepository.findByEmail(order.getClientEmail())
+                .orElseThrow(() -> new NotFoundException("Client not found with email: " + order.getClientEmail()));
+        Employee employee = employeeRepository.findByEmail(order.getEmployeeEmail())
+                .orElseThrow(() -> new NotFoundException("Employee not found with email: " + order.getEmployeeEmail()));
+
+        newOrder.setClient(client);
+        newOrder.setEmployee(employee);
         newOrder.setOrderDate(order.getOrderDate());
         newOrder.setPrice(order.getPrice());
+        newOrder.setBookItems(convertListOfBookItemsDtoToListItems(order.getBookItems()));
 
-        order = convertOrderToOrderDto(orderRepository.save(newOrder));
-        return order;
+        Order savedOrder = orderRepository.save(newOrder);
+        return modelMapper.map(savedOrder, OrderDTO.class);
+    }
+
+    @Override
+    public List<OrderDTO> getAllOrders() {
+        return orderRepository.findAll().stream().map(this::convertOrderToOrderDto).toList();
     }
 }

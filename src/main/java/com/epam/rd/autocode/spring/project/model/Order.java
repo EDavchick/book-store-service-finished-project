@@ -27,6 +27,7 @@ public class Order {
     private Employee employee;
     private LocalDateTime orderDate;
     private BigDecimal price;
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL)
+//    @OneToMany
     private List<BookItem> bookItems;
 }

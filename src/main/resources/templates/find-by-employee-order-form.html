@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+    <title>Order Form</title>
+</head>
+<body>
+
+<div align="center">
+    <h3>What order do you want to find?</h3>
+    <form th:action="@{/orders/findByEmployee}" method="get">
+        <table>
+            <label for="email"></label>
+            <input type="text" id="email" name="email" placeholder="Enter employee email">
+        </table>
+        <br>
+        <input type="submit" value="SEARCH">
+    </form>
+</div>
+
+<div align="center" class="response" th:if="${employeeOrders != null}">
+    <h3>Here is your order</h3>
+    <table style="width:80%" border="2" class="table table-bordered border-primary">
+        <thead>
+        <tr>
+            <th>Client Email</th>
+            <th>Employee Email</th>
+            <th>Order Date</th>
+            <th>Price</th>
+            <th>Books</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order:${employeeOrders}">
+            <td th:text="${order.clientEmail}"></td>
+            <td th:text="${order.employeeEmail}"></td>
+            <td th:text="${order.orderDate}"></td>
+            <td th:text="${order.price}"></td>
+            <td>
+                <div class="list-group">
+                    <div th:each="bookItem:${order.bookItems}" class="list-group-item d-flex justify-content-between">
+                        <span th:text="${bookItem.bookName}"></span>
+                        <span class="badge bg-secondary" th:text="${bookItem.quantity}"></span>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:if="${errorMessage}" class="alert alert-danger" role="alert">
+    <p th:text="${errorMessage}"></p>
+</div>
+<br>
+<div align="center">
+    <a th:href="@{/orders}" type="button" class="btn btn-primary btn-lg">Back to orders</a>
+</div>
+<br>
+<div align="center">
+    <a th:href="@{/}" type="button" class="btn btn-success btn-lg">Home page</a>
+</div>
+
+</body>
+</html>
