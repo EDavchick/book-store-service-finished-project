@@ -30,14 +30,15 @@ public class OrderController {
     // addOrder
     @GetMapping("/add")
     public String addOrderForm(Model model) {
-        model.addAttribute("addOrder", new OrderDTO()); // Создаем пустой объект для формы
+        model.addAttribute("addOrder", new OrderDTO());
         return "add-order-form";
     }
 
     @PostMapping("/add")
-    public String addOrder(@ModelAttribute("addOrder") OrderDTO orderDTO) {
+    public String addOrder(
+            @ModelAttribute("addOrder") OrderDTO orderDTO) {
         service.addOrder(orderDTO);
-        return "redirect:/orders"; // Редирект на список всех заказов
+        return "redirect:/orders";
     }
 
     // findOrdersByClient

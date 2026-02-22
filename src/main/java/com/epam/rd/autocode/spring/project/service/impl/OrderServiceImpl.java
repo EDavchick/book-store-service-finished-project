@@ -76,9 +76,9 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional
     public OrderDTO addOrder(OrderDTO order) {
-        log.info("Attempting to add order with list of books: {}", order.getBookItems());
-        Order newOrder = modelMapper.map(order, Order.class);
+        log.info("Attempting to add order with list of books");
 
+        Order newOrder = modelMapper.map(order, Order.class);
         Client client = clientRepository.findByEmail(order.getClientEmail())
                 .orElseThrow(() -> new NotFoundException("Client not found with email: " + order.getClientEmail()));
         Employee employee = employeeRepository.findByEmail(order.getEmployeeEmail())
@@ -88,8 +88,6 @@ public class OrderServiceImpl implements OrderService {
         newOrder.setEmployee(employee);
         newOrder.setOrderDate(order.getOrderDate());
         newOrder.setPrice(order.getPrice());
-        newOrder.setBookItems(convertListOfBookItemsDtoToListItems(order.getBookItems()));
-
         Order savedOrder = orderRepository.save(newOrder);
         return modelMapper.map(savedOrder, OrderDTO.class);
     }

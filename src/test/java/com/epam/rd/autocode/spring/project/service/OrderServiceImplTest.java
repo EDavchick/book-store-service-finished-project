@@ -9,6 +9,8 @@ import com.epam.rd.autocode.spring.project.model.BookItem;
 import com.epam.rd.autocode.spring.project.model.Client;
 import com.epam.rd.autocode.spring.project.model.Employee;
 import com.epam.rd.autocode.spring.project.model.Order;
+import com.epam.rd.autocode.spring.project.repo.ClientRepository;
+import com.epam.rd.autocode.spring.project.repo.EmployeeRepository;
 import com.epam.rd.autocode.spring.project.repo.OrderRepository;
 import com.epam.rd.autocode.spring.project.service.impl.OrderServiceImpl;
 import org.junit.jupiter.api.Test;
@@ -23,6 +25,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -32,6 +35,10 @@ import static org.mockito.Mockito.*;
 public class OrderServiceImplTest {
     @Mock
     private OrderRepository orderRepository;
+    @Mock
+    private ClientRepository clientRepository;
+    @Mock
+    private EmployeeRepository employeeRepository;
     @InjectMocks
     private OrderServiceImpl orderService;
     @Spy
@@ -144,6 +151,10 @@ public class OrderServiceImplTest {
                 List.of(new BookItemDTO(), new BookItemDTO()));
 
         // mocked
+        when(clientRepository.findByEmail(newOrderDTO.getClientEmail()))
+                .thenReturn(Optional.of(client));
+        when(employeeRepository.findByEmail(newOrderDTO.getEmployeeEmail()))
+                .thenReturn(Optional.of(employee));
         when(orderRepository.save(any(Order.class))).thenReturn(newOrder);
 
         // act

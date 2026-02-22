@@ -60,6 +60,7 @@ public class BookServiceImpl implements BookService {
         existingBookEntity.setGenre(book.getGenre());
         existingBookEntity.setAgeGroup(book.getAgeGroup());
         existingBookEntity.setPrice(book.getPrice());
+        existingBookEntity.setPublicationDate(book.getPublicationDate());
         existingBookEntity.setAuthor(book.getAuthor());
         existingBookEntity.setPages(book.getPages());
         existingBookEntity.setCharacteristics(book.getCharacteristics());
